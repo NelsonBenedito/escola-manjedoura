@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/sheet";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
-import logo from '../../public/ManjedouraMovimentoIcon.svg';
+import EscolaLogo from './EscolaLogo';
 import RotationButton from './RotationButton';
 
 import {
@@ -64,7 +64,12 @@ export default function Header() {
         }, 100);
     };
 
-    const navItems = ['Jornada', 'Ensino', 'Comunidade'];
+    const navItems = [
+        { label: 'Como funciona', id: 'como-funciona' },
+        { label: 'Cursos', id: 'cursos' },
+        { label: 'Preletores', id: 'preletores' },
+        { label: 'Planos', id: 'planos' },
+    ];
 
     return (
         <motion.header
@@ -75,16 +80,16 @@ export default function Header() {
         >
             <div className="flex items-center gap-12">
                 <Link to="/" className="flex items-center gap-3 group cursor-pointer h-12">
-                    <img src={logo} alt="Manjedoura Encontro Logo" className="h-full w-auto object-contain" />
+                    <EscolaLogo iconClassName="h-10 w-auto text-spiritual-white" />
                 </Link>
 
                 {!userDisplay && (
                     <nav className="hidden lg:flex items-center gap-4">
                         {navItems.map((item) => (
                             <RotationButton
-                                key={item}
-                                item={item}
-                                href={`#${item.toLowerCase()}`}
+                                key={item.id}
+                                item={item.label}
+                                href={`#${item.id}`}
                             />
                         ))}
                     </nav>
@@ -176,19 +181,19 @@ export default function Header() {
                             <SheetHeader className="hidden">
                                 <SheetTitle>Menu</SheetTitle>
                             </SheetHeader>
-                            {['Jornada', 'Ensino', 'Comunidade'].map((item, i) => (
-                                <SheetClose asChild key={item}>
+                            {navItems.map((item, i) => (
+                                <SheetClose asChild key={item.id}>
                                     <motion.div
                                         initial={{ opacity: 0, y: 20 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ delay: i * 0.1 }}
                                     >
-                                        <Link
-                                            to={`/#${item.toLowerCase()}`}
+                                        <a
+                                            href={`#${item.id}`}
                                             className="text-4xl font-serif hover:text-spiritual-gold transition-colors"
                                         >
-                                            {item}
-                                        </Link>
+                                            {item.label}
+                                        </a>
                                     </motion.div>
                                 </SheetClose>
                             ))}
@@ -196,7 +201,7 @@ export default function Header() {
                                 <motion.div
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.3 }}
+                                    transition={{ delay: 0.4 }}
                                     className="mt-4"
                                 >
                                     <Link

@@ -9,7 +9,7 @@ export default function Hero() {
             <div className="absolute inset-0 z-0">
                 <img
                     src="/ManjedouraImagem.jpg"
-                    alt="Silent contemplation"
+                    alt="Escola Manjedoura"
                     className="w-full h-full object-cover scale-110 motion-safe:animate-slow-zoom"
                 />
                 {/* Heavy vignette and depth gradients */}
@@ -30,12 +30,12 @@ export default function Hero() {
                         transition={{ delay: 0.5, duration: 1 }}
                         className="text-spiritual-gold uppercase tracking-[0.6em] text-[10px] sm:text-xs mb-10 font-bold"
                     >
-                        Revelando Propósitos • 2026
+                        Escola Manjedoura • Matrículas em breve
                     </motion.span>
 
                     <h1 className="text-6xl sm:text-7xl lg:text-9xl mb-12 leading-[1.1] flex flex-col items-center">
-                        <span className="block opacity-90">Encontre seu</span>
-                        <span className="italic font-serif text-spiritual-gold">Propósito Real</span>
+                        <span className="block opacity-90">Formação para</span>
+                        <span className="italic font-serif text-spiritual-gold">quem serve</span>
                     </h1>
 
                     <motion.p
@@ -44,7 +44,7 @@ export default function Hero() {
                         transition={{ delay: 1, duration: 1.5 }}
                         className="text-base sm:text-lg max-w-2xl font-light leading-relaxed tracking-wide mb-16"
                     >
-                        Assim como a manjedoura revelou ao mundo a realeza de um Rei, estamos aqui para ajudar você a descobrir e honrar o propósito para o qual nasceu.
+                        Uma plataforma de apoio ministerial com cursos anuais ministrados por pastores e preletores, encontros quinzenais e supervisão para você crescer no seu chamado.
                     </motion.p>
 
                     <motion.div
@@ -54,17 +54,19 @@ export default function Hero() {
                         className="flex flex-col sm:flex-row gap-6 items-center"
                     >
                         <Button
+                            asChild
                             size="lg"
                             className="px-12 py-7 rounded-full text-[11px] uppercase tracking-[0.2em] font-bold shadow-[0_0_30px_rgba(212,175,55,0.2)] hover:shadow-[0_0_40px_rgba(212,175,55,0.4)] transition-all duration-500"
                         >
-                            Iniciar Jornada
+                            <a href="#planos">Quero me matricular</a>
                         </Button>
                         <Button
+                            asChild
                             size="lg"
                             variant="outline"
                             className="px-12 py-7 rounded-full text-[11px] uppercase tracking-[0.2em] font-bold backdrop-blur-sm border-white/10 hover:border-spiritual-gold/50 transition-all duration-500"
                         >
-                            Conhecer a Escola
+                            <a href="#cursos">Ver os cursos</a>
                         </Button>
                     </motion.div>
                 </motion.div>
@@ -72,7 +74,7 @@ export default function Hero() {
 
             {/* Decorative elements */}
             <div className="absolute left-10 bottom-20 hidden xl:block vertical-text">
-                <span className="text-spiritual-white/10 text-9xl font-serif tracking-tighter select-none">SILENCE</span>
+                <span className="text-spiritual-white/10 text-9xl font-serif tracking-tighter select-none">ESCOLA</span>
             </div>
 
             <div className="absolute right-10 top-1/2 -translate-y-1/2 hidden xl:block space-y-20">
