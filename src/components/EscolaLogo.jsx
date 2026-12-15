@@ -1,27 +1,28 @@
 import React from 'react';
 
-// Logo da Escola Manjedoura (esboço): a manjedoura em linhas do Movimento
-// vira um livro aberto, com a coroa do Encontro em dourado.
-// Duas cores: linhas em currentColor (claro ou escuro) + dourado #C5B358.
+// Logo da Escola Manjedoura (esboço v2): um pergaminho aberto entre dois rolos
+// forma a letra M. Duas cores: rolos em currentColor (claro ou escuro) + folha em dourado #C5B358.
 export function EscolaIcon({ className = '', title = 'Escola Manjedoura' }) {
     return (
         <svg
-            viewBox="10 4 220 164"
+            viewBox="18 4 184 192"
             className={className}
             role="img"
             aria-label={title}
             xmlns="http://www.w3.org/2000/svg"
         >
-            <g fill="none" stroke="currentColor" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M22 58 Q70 44 120 64 Q170 44 218 58" />
-                <path d="M120 64 V116" />
-                <path d="M58 116 H182" />
-                <path d="M22 58 L86 158" />
-                <path d="M218 58 L154 158" />
-                <path d="M52 158 L82 118" />
-                <path d="M188 158 L158 118" />
+            <path d="M53 56 L110 120 L167 56 V144 H53 Z" fill="#C5B358" />
+            <g fill="none" stroke="currentColor" strokeWidth="10" strokeLinecap="round">
+                <rect x="32" y="45" width="16" height="110" rx="5" />
+                <rect x="172" y="45" width="16" height="110" rx="5" />
+                <path d="M40 22 V40 M40 160 V178 M180 22 V40 M180 160 V178" />
             </g>
-            <path d="M100 40 V18 L110 27 L120 12 L130 27 L140 18 V40 Z" fill="#C5B358" />
+            <g fill="currentColor">
+                <circle cx="40" cy="18" r="9" />
+                <circle cx="40" cy="182" r="9" />
+                <circle cx="180" cy="18" r="9" />
+                <circle cx="180" cy="182" r="9" />
+            </g>
         </svg>
     );
 }
