@@ -248,7 +248,7 @@ function LandingPage() {
             </div>
 
             <div className="lg:w-1/2 flex justify-center">
-              <EscolaLogo stacked iconClassName="h-40 w-auto text-spiritual-white" className="scale-125" />
+              <EscolaLogo stacked iconClassName="h-28 w-auto" className="text-spiritual-white" />
             </div>
           </div>
         </section>
@@ -257,7 +257,7 @@ function LandingPage() {
       <footer className="py-20 px-8 border-t border-white/5 bg-background">
         <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
           <div className="flex flex-col items-center md:items-start gap-4">
-            <EscolaLogo iconClassName="h-9 w-auto text-spiritual-white" />
+            <EscolaLogo iconClassName="h-9 w-auto" className="text-spiritual-white" />
             <p className="text-muted-foreground text-xs max-w-xs text-center md:text-left">
               Uma escola do Movimento Manjedoura.
             </p>

@@ -1,39 +1,42 @@
 import React from 'react';
 
-// Logo da Escola Manjedoura (esboço v2): um pergaminho aberto entre dois rolos
-// forma a letra M. Duas cores: rolos em currentColor (claro ou escuro) + folha em dourado #C5B358.
+// Logo da Escola Manjedoura, desenhada pelo Nelson: o E forma um livro e o M forma o capelo de formatura.
+// O símbolo é uma imagem usada como máscara, então assume a cor do texto (currentColor).
+// Nome em Nunito: "ESCOLA" espaçado em cima e "MANJEDOURA" em negrito embaixo.
+const SIMBOLO = '/marca/escola-simbolo-branco.png';
+const PROPORCAO = 745 / 341;
+
 export function EscolaIcon({ className = '', title = 'Escola Manjedoura' }) {
-    return (
-        <svg
-            viewBox="18 4 184 192"
-            className={className}
-            role="img"
-            aria-label={title}
-            xmlns="http://www.w3.org/2000/svg"
-        >
-            <path d="M53 56 L110 120 L167 56 V144 H53 Z" fill="#C5B358" />
-            <g fill="none" stroke="currentColor" strokeWidth="10" strokeLinecap="round">
-                <rect x="32" y="45" width="16" height="110" rx="5" />
-                <rect x="172" y="45" width="16" height="110" rx="5" />
-                <path d="M40 22 V40 M40 160 V178 M180 22 V40 M180 160 V178" />
-            </g>
-            <g fill="currentColor">
-                <circle cx="40" cy="18" r="9" />
-                <circle cx="40" cy="182" r="9" />
-                <circle cx="180" cy="18" r="9" />
-                <circle cx="180" cy="182" r="9" />
-            </g>
-        </svg>
-    );
+    const mask = {
+        WebkitMaskImage: `url(${SIMBOLO})`,
+        maskImage: `url(${SIMBOLO})`,
+        WebkitMaskSize: 'contain',
+        maskSize: 'contain',
+        WebkitMaskRepeat: 'no-repeat',
+        maskRepeat: 'no-repeat',
+        WebkitMaskPosition: 'center',
+        maskPosition: 'center',
+        aspectRatio: PROPORCAO,
+    };
+    return <span role="img" aria-label={title} className={`inline-block bg-current ${className}`} style={mask} />;
 }
 
-export default function EscolaLogo({ className = '', iconClassName = 'h-10 w-auto', stacked = false }) {
+export default function EscolaLogo({ className = '', iconClassName = 'h-10', stacked = false }) {
+    if (stacked) {
+        return (
+            <div className={`flex flex-col items-center ${className}`}>
+                <EscolaIcon className={iconClassName} />
+                <span className="font-brand font-normal tracking-[1.1em] pl-[1.1em] text-[11px] mt-5">ESCOLA</span>
+                <span className="font-brand font-extrabold tracking-[0.04em] text-3xl leading-none mt-1">MANJEDOURA</span>
+            </div>
+        );
+    }
     return (
-        <div className={`flex ${stacked ? 'flex-col items-center gap-4' : 'items-center gap-3'} ${className}`}>
+        <div className={`flex items-center gap-3 ${className}`}>
             <EscolaIcon className={iconClassName} />
-            <div className={`flex flex-col leading-none ${stacked ? 'items-center' : ''}`}>
-                <span className="font-brand font-extrabold tracking-[0.04em] text-[15px] sm:text-base">MANJEDOURA</span>
-                <span className="font-brand font-semibold text-spiritual-gold tracking-[0.55em] text-[9px] mt-1">ESCOLA</span>
+            <div className="flex flex-col leading-none">
+                <span className="font-brand font-normal tracking-[0.62em] text-[8px] sm:text-[9px]">ESCOLA</span>
+                <span className="font-brand font-extrabold tracking-[0.04em] text-[15px] sm:text-base mt-1">MANJEDOURA</span>
             </div>
         </div>
     );

@@ -80,7 +80,7 @@ export default function Header() {
         >
             <div className="flex items-center gap-12">
                 <Link to="/" className="flex items-center gap-3 group cursor-pointer h-12">
-                    <EscolaLogo iconClassName="h-10 w-auto text-spiritual-white" />
+                    <EscolaLogo iconClassName="h-10 w-auto" className="text-spiritual-white" />
                 </Link>
 
                 {!userDisplay && (
