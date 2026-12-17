@@ -88,7 +88,7 @@ function CourseCard({ course, index }) {
                         Em telas sem mouse (celular), fica sempre visível. */}
                     <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] [@media(hover:none)]:grid-rows-[1fr] transition-[grid-template-rows] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none">
                         <div className="overflow-hidden">
-                            <p className="text-sm text-white/60 pb-8 max-w-[80%] line-clamp-3 opacity-0 translate-y-3 blur-[2px] group-hover:opacity-100 group-hover:translate-y-0 group-hover:blur-0 [@media(hover:none)]:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:blur-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:delay-100 motion-reduce:transition-none">
+                            <p className="text-sm text-white/60 pb-8 max-w-[80%] line-clamp-3 opacity-0 translate-y-3 blur-[2px] group-hover:opacity-100 group-hover:translate-y-0 group-hover:blur-[0px] [@media(hover:none)]:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:blur-[0px] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:delay-100 motion-reduce:transition-none">
                                 {course.description}
                             </p>
                         </div>
