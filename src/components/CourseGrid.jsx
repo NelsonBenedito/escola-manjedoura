@@ -6,13 +6,15 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
 // Esboço: temas e preletores ainda em definição com o Filipe.
+// Fotos do Unsplash (licença gratuita): pai com o filho, pregação com a cruz ao fundo,
+// casal de mãos dadas e câmera gravando o louvor.
 const courses = [
     {
         id: 1,
         title: "Paternidade",
         category: "Pastor Robson",
         duration: "Curso anual",
-        image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&q=80&w=1000",
+        image: "https://images.unsplash.com/photo-1482887972714-9d704c9a695f?auto=format&fit=crop&q=80&w=1000",
         description: "Curso em conversa com o pastor Robson sobre o papel do pai na família e na igreja.",
         status: "Em conversa"
     },
@@ -21,7 +23,7 @@ const courses = [
         title: "Liderança Ministerial",
         category: "Pastor Evandro",
         duration: "Curso anual",
-        image: "https://images.unsplash.com/photo-1544427928-c49cdfebf194?auto=format&fit=crop&q=80&w=1000",
+        image: "https://images.unsplash.com/photo-1786290903165-a1a94c1e8bc3?auto=format&fit=crop&q=80&w=1000",
         description: "Tema a definir com o pastor Evandro.",
         status: "Em breve"
     },
@@ -30,7 +32,7 @@ const courses = [
         title: "Família e Casamento",
         category: "Filipe Benedito",
         duration: "Curso anual",
-        image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&q=80&w=1000",
+        image: "https://images.unsplash.com/photo-1778184424400-a57ca4d91d4f?auto=format&fit=crop&q=80&w=1000",
         description: "Tema a definir com o Filipe, na linha do Encontro Manjedoura.",
         status: "Em breve"
     },
@@ -39,7 +41,7 @@ const courses = [
         title: "Mídia na Igreja",
         category: "Curso curto",
         duration: "Poucas semanas",
-        image: "https://images.unsplash.com/photo-1517816743773-6e0fd518b4a6?auto=format&fit=crop&q=80&w=1000",
+        image: "https://images.unsplash.com/photo-1594394489098-74ac04c0fc2e?auto=format&fit=crop&q=80&w=1000",
         description: "Curso prático sobre transmissão, câmeras e redes da igreja, com Nelson e Larissa.",
         status: "Em breve"
     }
@@ -56,7 +58,14 @@ function CourseCard({ course, index }) {
         >
             <Card className="h-full border-none overflow-hidden rounded-3xl bg-transparent">
                 <div className="absolute inset-0 z-0 scale-105 group-hover:scale-110 transition-transform duration-1000 ease-out">
-                    <img src={course.image} alt={course.title} className="w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-80 transition-all duration-700" />
+                    <div className="absolute inset-0 bg-gradient-to-br from-spiritual-gold/20 via-background to-background" />
+                    <img
+                        src={course.image}
+                        alt=""
+                        loading="lazy"
+                        onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                        className="relative w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-80 transition-all duration-700"
+                    />
                     <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
                 </div>
 
