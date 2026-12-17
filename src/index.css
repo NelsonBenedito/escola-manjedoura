@@ -63,6 +63,12 @@ body {
   min-height: 100vh;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 h1, h2, h3, h4, .font-serif {
   font-family: var(--font-serif);
 }

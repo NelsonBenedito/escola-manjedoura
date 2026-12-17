@@ -1,10 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-export default function RotationButton({ item, href }) {
+export default function RotationButton({ item, href, onClick }) {
     return (
         <motion.a
             href={href}
+            onClick={onClick}
             initial="initial"
             whileHover="hover"
             className="relative flex items-center justify-center cursor-pointer group px-4 py-2"

@@ -9,7 +9,8 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
+import { scrollToSection } from '@/lib/scrollToSection'
 import { useAuth } from '@/contexts/AuthContext'
 
 // Conteúdo do esboço, tirado da reunião de 14/12 com o Filipe.
@@ -80,6 +81,12 @@ function LandingPage() {
       navigate('/aulas');
     }
   }, [user, loading, navigate]);
+
+  // Quem chega por um link com #seção (ex.: /#cursos) desliza até ela.
+  const location = useLocation();
+  useEffect(() => {
+    if (location.hash) scrollToSection(location.hash.slice(1), { delay: 150 });
+  }, [location.hash]);
 
   return (
     <div className="relative min-h-screen selection:bg-primary/30 selection:text-primary overflow-x-hidden">

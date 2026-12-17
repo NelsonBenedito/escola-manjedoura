@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { Menu, X, User } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import {
@@ -28,11 +28,31 @@ import { LogOut, Settings, BookOpen, User as UserIcon, LayoutDashboard } from 'l
 import { useAuth } from '@/contexts/AuthContext';
 
 import { toast } from 'sonner';
+import { scrollToSection } from '@/lib/scrollToSection';
 
 export default function Header() {
     const [scrolled, setScrolled] = useState(false);
     const { user, profile, signOut } = useAuth();
     const navigate = useNavigate();
+    const location = useLocation();
+
+    // Links do menu: rolagem suave até a seção. Fora da página inicial, volta para ela.
+    const goToSection = (e, id, delay = 0) => {
+        e.preventDefault();
+        if (location.pathname !== '/') {
+            navigate(`/#${id}`);
+            return;
+        }
+        scrollToSection(id, { delay });
+    };
+
+    // Logo: na página inicial, sobe suavemente até o topo.
+    const goToTop = (e) => {
+        if (location.pathname === '/') {
+            e.preventDefault();
+            scrollToSection(null);
+        }
+    };
 
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -79,7 +99,7 @@ export default function Header() {
                 } flex items-center justify-between px-8`}
         >
             <div className="flex items-center gap-12">
-                <Link to="/" className="flex items-center gap-3 group cursor-pointer h-12">
+                <Link to="/" onClick={goToTop} className="flex items-center gap-3 group cursor-pointer h-12">
                     <EscolaLogo iconClassName="h-10 w-auto" className="text-spiritual-white" />
                 </Link>
 
@@ -90,6 +110,7 @@ export default function Header() {
                                 key={item.id}
                                 item={item.label}
                                 href={`#${item.id}`}
+                                onClick={(e) => goToSection(e, item.id)}
                             />
                         ))}
                     </nav>
@@ -190,6 +211,7 @@ export default function Header() {
                                     >
                                         <a
                                             href={`#${item.id}`}
+                                            onClick={(e) => goToSection(e, item.id, 350)}
                                             className="text-4xl font-serif hover:text-spiritual-gold transition-colors"
                                         >
                                             {item.label}

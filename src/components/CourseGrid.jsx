@@ -111,7 +111,7 @@ function CourseCard({ course, index }) {
 
 export default function CourseGrid() {
     return (
-        <section id="cursos" className="py-32 px-8 overflow-hidden">
+        <section id="cursos" className="py-32 px-8 overflow-hidden scroll-mt-24">
             <div className="max-w-[1400px] mx-auto">
                 <div className="flex flex-col md:flex-row items-end justify-between mb-24 gap-12">
                     <div className="max-w-2xl">
