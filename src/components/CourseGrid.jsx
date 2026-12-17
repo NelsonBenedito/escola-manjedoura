@@ -80,13 +80,19 @@ function CourseCard({ course, index }) {
                         </div>
                     </div>
 
-                    <h3 className="text-3xl font-serif text-white mb-4 group-hover:text-spiritual-gold transition-colors duration-500">
+                    <h3 className="text-3xl font-serif text-white mb-4 group-hover:text-spiritual-gold transition-colors duration-700 ease-out">
                         {course.title}
                     </h3>
 
-                    <p className="text-sm text-white/50 mb-8 max-w-[80%] h-0 opacity-0 group-hover:h-auto group-hover:opacity-100 transition-all duration-500 line-clamp-2">
-                        {course.description}
-                    </p>
+                    {/* Descrição: abre a altura e surge de baixo para cima, com suavidade, ao passar o mouse.
+                        Em telas sem mouse (celular), fica sempre visível. */}
+                    <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] [@media(hover:none)]:grid-rows-[1fr] transition-[grid-template-rows] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none">
+                        <div className="overflow-hidden">
+                            <p className="text-sm text-white/60 pb-8 max-w-[80%] line-clamp-3 opacity-0 translate-y-3 blur-[2px] group-hover:opacity-100 group-hover:translate-y-0 group-hover:blur-0 [@media(hover:none)]:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:blur-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:delay-100 motion-reduce:transition-none">
+                                {course.description}
+                            </p>
+                        </div>
+                    </div>
 
                     <div className="flex items-center justify-between border-t border-white/10 pt-6">
                         <div className="flex items-center gap-2 text-white/60">
