@@ -27,7 +27,7 @@ export default function EscolaLogo({ className = '', iconClassName = 'h-10', sta
             <div className={`flex flex-col items-center ${className}`}>
                 <EscolaIcon className={iconClassName} />
                 <span className="font-brand font-normal tracking-[1.1em] pl-[1.1em] text-[11px] mt-5">ESCOLA</span>
-                <span className="font-brand font-extrabold tracking-[0.04em] text-3xl leading-none mt-1">MANJEDOURA</span>
+                <span className="font-brand font-extrabold tracking-[0.04em] text-3xl leading-none mt-0.5">MANJEDOURA</span>
             </div>
         );
     }
@@ -36,7 +36,7 @@ export default function EscolaLogo({ className = '', iconClassName = 'h-10', sta
             <EscolaIcon className={iconClassName} />
             <div className="flex flex-col leading-none">
                 <span className="font-brand font-normal tracking-[0.62em] text-[8px] sm:text-[9px]">ESCOLA</span>
-                <span className="font-brand font-extrabold tracking-[0.04em] text-[15px] sm:text-base mt-1">MANJEDOURA</span>
+                <span className="font-brand font-extrabold tracking-[0.04em] text-[15px] sm:text-base -mt-px">MANJEDOURA</span>
             </div>
         </div>
     );
