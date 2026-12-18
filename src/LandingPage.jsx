@@ -3,7 +3,8 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import CourseGrid from './components/CourseGrid'
 import EscolaLogo from './components/EscolaLogo'
-import { motion } from 'framer-motion'
+import { motion, MotionConfig } from 'framer-motion'
+import { EASE_OUT, EASE_IN_OUT, inViewOnce, riseItem } from '@/lib/motion'
 import { Instagram, Youtube, Facebook, BookOpen, CalendarDays, Users, FileText, Check } from 'lucide-react'
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
@@ -60,6 +61,18 @@ const planos = [
   },
 ]
 
+// Etapas da jornada: cada uma acende quando a linha dourada passa por ela
+// (a linha leva 1,1 s com ease-in-out, por isso os atrasos não são iguais).
+const JOURNEY_DELAYS = [0.15, 0.45, 0.65, 0.9]
+const journeyStep = {
+  hidden: { opacity: 0, y: 16 },
+  show: (i) => ({ opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE_OUT, delay: JOURNEY_DELAYS[i] } }),
+}
+const journeyDot = {
+  hidden: { opacity: 0, scale: 0.5 },
+  show: (i) => ({ opacity: 1, scale: 1, transition: { duration: 0.4, ease: EASE_OUT, delay: JOURNEY_DELAYS[i] } }),
+}
+
 function SectionTitle({ eyebrow, children, center = false }) {
   return (
     <div className={`max-w-2xl ${center ? 'mx-auto text-center' : ''}`}>
@@ -89,6 +102,8 @@ function LandingPage() {
   }, [location.hash]);
 
   return (
+    // reducedMotion="user": quem pede menos movimento no sistema vê só as transições de opacidade.
+    <MotionConfig reducedMotion="user">
     <div className="relative min-h-screen selection:bg-primary/30 selection:text-primary overflow-x-hidden">
       {/* Aesthetic Overlays */}
       <div className="noise-overlay"></div>
@@ -110,42 +125,80 @@ function LandingPage() {
               A Escola Manjedoura dá voz a pastores e preletores e junta cursos, encontros e acompanhamento num só lugar.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-20">
+            {/* A jornada do aluno, em ordem: uma linha dourada atravessa as quatro etapas
+                e cada etapa acende quando a linha chega nela. Explica a sequência sem texto extra. */}
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={inViewOnce}
+              className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-20 lg:pt-10"
+            >
+              <motion.div
+                aria-hidden="true"
+                className="hidden lg:block absolute top-0 left-[calc(12.5%-9px)] right-[calc(12.5%-9px)] h-px bg-spiritual-gold/40 origin-left"
+                variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 1.1, ease: EASE_IN_OUT } } }}
+              />
               {comoFunciona.map((item, i) => (
                 <motion.div
                   key={item.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1, duration: 0.7 }}
-                  viewport={{ once: true }}
-                  className="p-8 bg-white/5 border border-white/5 rounded-3xl hover:border-spiritual-gold/30 transition-colors flex flex-col gap-6"
+                  custom={i}
+                  variants={journeyStep}
+                  className="relative p-8 bg-white/5 border border-white/5 rounded-3xl hover:border-spiritual-gold/30 transition-colors duration-300 flex flex-col gap-6"
                 >
-                  <div className="w-11 h-11 rounded-full border border-spiritual-gold/30 flex items-center justify-center text-spiritual-gold">
-                    {item.icon}
+                  <motion.span
+                    aria-hidden="true"
+                    custom={i}
+                    variants={journeyDot}
+                    className="hidden lg:block absolute -top-10 left-1/2 -ml-[5px] -mt-[5px] w-[10px] h-[10px] rounded-full bg-spiritual-gold"
+                  />
+                  <div className="flex items-center justify-between">
+                    <div className="w-11 h-11 rounded-full border border-spiritual-gold/30 flex items-center justify-center text-spiritual-gold">
+                      {item.icon}
+                    </div>
+                    <span className="font-serif text-sm text-white/25 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
                   </div>
                   <h3 className="text-2xl font-serif">{item.title}</h3>
                   <p className="text-sm text-white/50 leading-relaxed">{item.text}</p>
                 </motion.div>
               ))}
-            </div>
+            </motion.div>
           </div>
         </section>
 
         {/* Princípio */}
         <section className="py-32 px-8 relative overflow-hidden">
           <div className="max-w-4xl mx-auto text-center">
+            {/* O princípio entra com calma e, quando termina de chegar,
+                "honrar um Rei" se acende em dourado: é a frase que dá nome à escola. */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1 }}
-              viewport={{ once: true }}
+              initial="hidden"
+              whileInView="show"
+              viewport={inViewOnce}
             >
-              <span className="text-spiritual-gold text-4xl block mb-12">❦</span>
-              <h2 className="text-4xl md:text-5xl font-serif italic leading-relaxed mb-12">
-                "Os reis não foram à manjedoura para ver um menino, mas para <span className="text-spiritual-gold">honrar um Rei</span> e testemunhar o propósito manifestado."
-              </h2>
-              <Separator className="w-24 bg-white/20 mx-auto mb-10" />
-              <p className="text-white/40 uppercase tracking-[0.4em] text-[10px] font-bold">Princípio da Honra</p>
+              <motion.span
+                className="text-spiritual-gold text-4xl block mb-12"
+                variants={{ hidden: { opacity: 0, scale: 0.95 }, show: { opacity: 1, scale: 1, transition: { duration: 0.8, ease: EASE_OUT } } }}
+              >❦</motion.span>
+              <motion.h2
+                className="text-4xl md:text-5xl font-serif italic leading-relaxed mb-12"
+                variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE_OUT, delay: 0.1 } } }}
+              >
+                "Os reis não foram à manjedoura para ver um menino, mas para{' '}
+                <motion.span
+                  variants={{ hidden: { color: '#F5F5F5' }, show: { color: '#C5B358', transition: { duration: 0.9, ease: 'easeInOut', delay: 0.9 } } }}
+                >honrar um Rei</motion.span>{' '}
+                e testemunhar o propósito manifestado."
+              </motion.h2>
+              <motion.div
+                className="w-24 mx-auto mb-10 origin-center"
+                variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 0.8, ease: EASE_IN_OUT, delay: 1.1 } } }}
+              >
+                <Separator className="bg-white/20" />
+              </motion.div>
+              <motion.p
+                className="text-white/40 uppercase tracking-[0.4em] text-[10px] font-bold"
+                variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.6, delay: 1.3 } } }}
+              >Princípio da Honra</motion.p>
             </motion.div>
           </div>
         </section>
@@ -160,9 +213,15 @@ function LandingPage() {
               <span className="italic opacity-80">na escola</span>
             </SectionTitle>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-20">
-              {preletores.map((p) => (
-                <div key={p.name} className="p-8 rounded-3xl border border-white/5 bg-background/40 flex flex-col items-start gap-6">
+            {/* Os preletores chegam como um grupo, com uma entrada só. Não há hover: os cartões não são clicáveis. */}
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={inViewOnce}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-20"
+            >
+              {preletores.map((p, i) => (
+                <motion.div key={p.name} custom={i} variants={riseItem} className="p-8 rounded-3xl border border-white/5 bg-background/40 flex flex-col items-start gap-6">
                   <div className="w-16 h-16 rounded-full bg-spiritual-gold/10 border border-spiritual-gold/30 flex items-center justify-center font-serif text-2xl text-spiritual-gold">
                     {p.name.split(' ').slice(-1)[0].charAt(0)}
                   </div>
@@ -170,13 +229,13 @@ function LandingPage() {
                     <h3 className="text-2xl font-serif">{p.name}</h3>
                     <p className="text-[10px] uppercase tracking-[0.3em] text-white/40 mt-2">{p.role}</p>
                   </div>
-                </div>
+                </motion.div>
               ))}
-              <div className="p-8 rounded-3xl border border-dashed border-white/10 flex flex-col justify-center gap-3">
+              <motion.div custom={preletores.length} variants={riseItem} className="p-8 rounded-3xl border border-dashed border-white/10 flex flex-col justify-center gap-3">
                 <h3 className="text-2xl font-serif text-white/70">E convidados</h3>
                 <p className="text-sm text-white/40">Novos preletores entram a cada ano.</p>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           </div>
         </section>
 
@@ -193,12 +252,28 @@ function LandingPage() {
               </Badge>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-20">
-              {planos.map((plano) => (
-                <div
+            {/* Os planos entram juntos; depois, a moldura dourada do Intermediário acende
+                para guiar o olhar ao plano em destaque. */}
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={inViewOnce}
+              className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-20"
+            >
+              {planos.map((plano, i) => (
+                <motion.div
                   key={plano.name}
-                  className={`p-10 rounded-3xl border flex flex-col gap-8 ${plano.highlight ? 'border-spiritual-gold/50 bg-spiritual-gold/5' : 'border-white/5 bg-white/5'}`}
+                  custom={i}
+                  variants={riseItem}
+                  className={`relative p-10 rounded-3xl border flex flex-col gap-8 ${plano.highlight ? 'border-spiritual-gold/20 bg-spiritual-gold/5' : 'border-white/5 bg-white/5'}`}
                 >
+                  {plano.highlight && (
+                    <motion.span
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-3xl border border-spiritual-gold/60 pointer-events-none"
+                      variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.8, ease: 'easeInOut', delay: 0.7 } } }}
+                    />
+                  )}
                   <div>
                     <h3 className="text-3xl font-serif">{plano.name}</h3>
                     <p className="text-sm text-white/40 mt-2">Valor em breve</p>
@@ -218,9 +293,9 @@ function LandingPage() {
                   >
                     <a href="#lista-de-espera">Entrar na lista</a>
                   </Button>
-                </div>
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
 
             <p className="text-sm text-white/40 mt-10 max-w-2xl">
               Prefere um curso só? Cada curso também pode ser feito avulso, com 10% de desconto em cada curso a mais.
@@ -242,21 +317,28 @@ function LandingPage() {
                 Deixe seu e-mail para saber primeiro quando a primeira turma abrir.
               </p>
 
-              <form className="flex flex-col sm:flex-row gap-4 p-2 bg-background/40 border border-white/5 rounded-full max-w-xl backdrop-blur-3xl" onSubmit={(e) => e.preventDefault()}>
+              <form className="flex flex-col sm:flex-row gap-4 p-2 bg-background/40 border border-white/5 focus-within:border-spiritual-gold/40 transition-colors duration-200 rounded-full max-w-xl backdrop-blur-3xl" onSubmit={(e) => e.preventDefault()}>
                 <Input
                   type="email"
                   placeholder="seu@email.com"
                   className="flex-1 bg-transparent border-none outline-none px-6 py-4 text-sm font-medium focus-visible:ring-0"
                 />
-                <Button className="px-10 py-6 bg-spiritual-gold text-spiritual-dark font-bold uppercase tracking-widest text-[11px] rounded-full hover:bg-spiritual-sand transition-colors">
+                <Button className="px-10 py-6 bg-spiritual-gold text-spiritual-dark font-bold uppercase tracking-widest text-[11px] rounded-full hover:bg-spiritual-sand">
                   Avise-me
                 </Button>
               </form>
             </div>
 
-            <div className="lg:w-1/2 flex justify-center">
+            {/* A marca assenta ao fim da página, como uma assinatura. */}
+            <motion.div
+              className="lg:w-1/2 flex justify-center"
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={inViewOnce}
+              transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.15 }}
+            >
               <EscolaLogo stacked iconClassName="h-28 w-auto" className="text-spiritual-white" />
-            </div>
+            </motion.div>
           </div>
         </section>
       </main>
@@ -288,6 +370,7 @@ function LandingPage() {
         </div>
       </footer>
     </div>
+    </MotionConfig>
   )
 }
 

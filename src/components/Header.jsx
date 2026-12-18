@@ -29,6 +29,8 @@ import { useAuth } from '@/contexts/AuthContext';
 
 import { toast } from 'sonner';
 import { scrollToSection } from '@/lib/scrollToSection';
+import { useActiveSection } from '@/lib/useActiveSection';
+import { EASE_OUT, staggerDelay } from '@/lib/motion';
 
 export default function Header() {
     const [scrolled, setScrolled] = useState(false);
@@ -91,11 +93,12 @@ export default function Header() {
         { label: 'Planos', id: 'planos' },
     ];
 
+    const activeSection = useActiveSection(navItems.map((i) => i.id), location.pathname === '/' && !userDisplay);
+
     return (
-        <motion.header
-            initial={{ y: -100 }}
-            animate={{ y: 0 }}
-            className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${scrolled ? 'glass py-4 shadow-2xl shadow-black/20' : 'bg-transparent py-8'
+        // O menu não tem animação de entrada: ele precisa estar pronto para o clique desde o início.
+        <header
+            className={`fixed top-0 left-0 w-full z-50 transition-[padding,background-color,box-shadow,border-color] duration-300 ease-out ${scrolled ? 'glass py-4 shadow-2xl shadow-black/20' : 'bg-transparent py-8'
                 } flex items-center justify-between px-8`}
         >
             <div className="flex items-center gap-12">
@@ -111,6 +114,7 @@ export default function Header() {
                                 item={item.label}
                                 href={`#${item.id}`}
                                 onClick={(e) => goToSection(e, item.id)}
+                                active={activeSection === item.id}
                             />
                         ))}
                     </nav>
@@ -205,14 +209,14 @@ export default function Header() {
                             {navItems.map((item, i) => (
                                 <SheetClose asChild key={item.id}>
                                     <motion.div
-                                        initial={{ opacity: 0, y: 20 }}
+                                        initial={{ opacity: 0, y: 12 }}
                                         animate={{ opacity: 1, y: 0 }}
-                                        transition={{ delay: i * 0.1 }}
+                                        transition={{ duration: 0.4, ease: EASE_OUT, delay: 0.12 + staggerDelay(i) }}
                                     >
                                         <a
                                             href={`#${item.id}`}
                                             onClick={(e) => goToSection(e, item.id, 350)}
-                                            className="text-4xl font-serif hover:text-spiritual-gold transition-colors"
+                                            className={`text-4xl font-serif hover:text-spiritual-gold transition-colors duration-200 ${activeSection === item.id ? 'text-spiritual-gold' : ''}`}
                                         >
                                             {item.label}
                                         </a>
@@ -221,9 +225,9 @@ export default function Header() {
                             ))}
                             <SheetClose asChild>
                                 <motion.div
-                                    initial={{ opacity: 0, y: 20 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.4 }}
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    transition={{ duration: 0.4, delay: 0.4 }}
                                     className="mt-4"
                                 >
                                     <Link
@@ -238,6 +242,6 @@ export default function Header() {
                     </Sheet>
                 )}
             </div>
-        </motion.header>
+        </header>
     );
 }

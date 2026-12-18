@@ -15,6 +15,11 @@
   --font-serif: "Merriweather", Georgia, serif;
   --font-sans: "Nunito", system-ui, sans-serif;
   --font-brand: "Nunito", system-ui, sans-serif;
+
+  /* Curvas de movimento: ease-out forte para entradas, ease-in-out para o que se move na tela. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 :root {
@@ -71,6 +76,15 @@ body {
 
 h1, h2, h3, h4, .font-serif {
   font-family: var(--font-serif);
+}
+
+/* Títulos grandes ficam mais firmes com o espaçamento um pouco fechado. */
+h1, h2 {
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  letter-spacing: -0.01em;
 }
 
 .glass {
