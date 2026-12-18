@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Menu } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from '@/components/ui/sheet';
@@ -14,6 +14,10 @@ import { EASE_OUT, staggerDelay } from '@/lib/motion';
 export default function SiteHeader({ sections }) {
     const [scrolled, setScrolled] = useState(false);
     const active = useActiveSection(sections.map((s) => s.id));
+    // Um fio dourado na base do cabeçalho mostra quanto da página já foi lido.
+    // Ajuda no celular, onde a página é longa e não há barra de rolagem visível.
+    const { scrollYProgress } = useScroll();
+    const progress = useSpring(scrollYProgress, { bounce: 0, duration: 0.3 });
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 24);
@@ -110,6 +114,11 @@ export default function SiteHeader({ sections }) {
                     </Sheet>
                 </div>
             </div>
+            <motion.span
+                aria-hidden="true"
+                className={`absolute inset-x-0 bottom-0 h-[2px] origin-left bg-spiritual-gold transition-opacity duration-300 ${scrolled ? 'opacity-100' : 'opacity-0'}`}
+                style={{ scaleX: progress }}
+            />
         </header>
     );
 }

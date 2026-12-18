@@ -5,6 +5,7 @@ import SectionLabel from './SectionLabel';
 import { inViewOnce, riseItem } from '@/lib/motion';
 import { scrollToSection } from '@/lib/scrollToSection';
 import { useMediaQuery } from '@/lib/useMediaQuery';
+import CourseStack from './CourseStack';
 
 // Esboço: temas e preletores ainda em definição com o Filipe.
 // Fotos do Unsplash (licença gratuita).
@@ -60,12 +61,14 @@ function Photo({ src, className = '' }) {
 // Os cursos aparecem como o índice de um livro: uma linha para cada curso.
 // No computador, ao passar o mouse numa linha, a foto daquele curso aparece e segue o cursor
 // com uma mola suave (movimento decorativo, por isso com mola e não colado ao mouse).
-// Em telas de toque, ou para quem pede menos movimento, a foto fica fixa em cada linha.
+// Abaixo de 1024 px, a lista dá lugar aos cartões empilhados (CourseStack).
 export default function CourseIndex() {
     const listRef = useRef(null);
     const reduce = useReducedMotion();
     const finePointer = useMediaQuery('(hover: hover) and (pointer: fine) and (min-width: 1024px)');
     const floating = finePointer && !reduce;
+    // Abaixo de 1024 px (celular e tablet), os cursos viram cartões que se empilham na rolagem.
+    const desktop = useMediaQuery('(min-width: 1024px)');
 
     const [hovered, setHovered] = useState(null);
     const mx = useMotionValue(0);
@@ -109,7 +112,9 @@ export default function CourseIndex() {
                     </div>
                 </div>
 
-                <motion.ul
+                {!desktop && <CourseStack courses={courses} />}
+
+                {desktop && <motion.ul
                     ref={listRef}
                     onMouseEnter={(e) => place(e, true)}
                     onMouseMove={(e) => place(e)}
@@ -136,7 +141,6 @@ export default function CourseIndex() {
                                     </h3>
                                     <p className="mt-2 max-w-[34rem] leading-relaxed text-spiritual-dark/60">{c.text}</p>
                                 </div>
-                                {!floating && <Photo src={c.image} className="h-24 w-20 overflow-hidden rounded-xl md:hidden" />}
                                 <span className="col-start-2 text-sm text-spiritual-dark/70 md:col-start-auto">{c.who} · {c.when}</span>
                                 <span className="col-start-2 justify-self-start rounded-full border border-spiritual-dark/15 px-3 py-1 text-xs font-medium text-spiritual-dark/70 md:col-start-auto md:justify-self-end">
                                     {c.status}
@@ -167,7 +171,7 @@ export default function CourseIndex() {
                             ))}
                         </motion.div>
                     )}
-                </motion.ul>
+                </motion.ul>}
             </div>
         </section>
     );

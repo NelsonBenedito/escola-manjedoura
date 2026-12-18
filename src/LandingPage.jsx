@@ -7,8 +7,11 @@ import Hero from './components/landing/Hero'
 import Journey from './components/landing/Journey'
 import CourseIndex from './components/landing/CourseIndex'
 import SectionLabel from './components/landing/SectionLabel'
+import Principle from './components/landing/Principle'
+import SwipeRow from './components/landing/SwipeRow'
+import MobileCta from './components/landing/MobileCta'
 import EscolaLogo from './components/EscolaLogo'
-import { EASE_OUT, EASE_IN_OUT, inViewOnce, riseItem } from '@/lib/motion'
+import { EASE_OUT, inViewOnce, riseItem } from '@/lib/motion'
 import { scrollToSection } from '@/lib/scrollToSection'
 import { useAuth } from '@/contexts/AuthContext'
 
@@ -62,40 +65,14 @@ function LandingPage() {
     <MotionConfig reducedMotion="user">
       <div className="site relative min-h-screen overflow-x-clip">
         <SiteHeader sections={sections} />
+        <MobileCta />
 
         <main>
           <Hero />
           <Journey />
 
-          {/* Princípio: a única faixa escura no meio da página, para a frase respirar.
-              Depois que a frase chega, "honrar um Rei" acende em dourado. */}
-          <section className="bg-spiritual-dark py-28 text-spiritual-paper md:py-40">
-            <motion.div className={`${container} max-w-[960px] text-center`} initial="hidden" whileInView="show" viewport={inViewOnce}>
-              <motion.p
-                className="text-xs font-semibold uppercase tracking-[0.18em] text-spiritual-gold"
-                variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.6 } } }}
-              >
-                Princípio da Honra
-              </motion.p>
-              <motion.blockquote
-                className="mt-10 font-display text-[clamp(2rem,4.4vw,3.5rem)] italic leading-[1.2] tracking-[-0.02em]"
-                variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE_OUT, delay: 0.1 } } }}
-              >
-                “Os reis não foram à manjedoura para ver um menino, mas para{' '}
-                <motion.span
-                  variants={{ hidden: { color: '#F4F0E8' }, show: { color: '#C5B358', transition: { duration: 0.9, ease: 'easeInOut', delay: 0.95 } } }}
-                >
-                  honrar um Rei
-                </motion.span>{' '}
-                e testemunhar o propósito manifestado.”
-              </motion.blockquote>
-              <motion.span
-                aria-hidden="true"
-                className="mx-auto mt-12 block h-px w-24 origin-center bg-spiritual-gold/60"
-                variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 0.8, ease: EASE_IN_OUT, delay: 1.15 } } }}
-              />
-            </motion.div>
-          </section>
+          {/* Princípio: a frase acende palavra por palavra com a rolagem. */}
+          <Principle />
 
           <CourseIndex />
 
@@ -105,21 +82,34 @@ function LandingPage() {
               <SectionLabel n="03">Preletores</SectionLabel>
               <h2 className={`mt-6 ${h2}`}>Quem ensina <em className="text-spiritual-gold-deep">na escola</em></h2>
 
-              <motion.ul initial="hidden" whileInView="show" viewport={inViewOnce} className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                {preletores.map((p, i) => (
-                  <motion.li key={p.name} custom={i} variants={riseItem} className="rounded-3xl border border-spiritual-dark/10 bg-white/60 p-7">
-                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-spiritual-gold/20 font-display text-2xl text-spiritual-gold-deep">
-                      {p.name.split(' ').slice(-1)[0].charAt(0)}
-                    </span>
-                    <h3 className="mt-8 text-2xl">{p.name}</h3>
-                    <p className="mt-1 text-sm text-spiritual-dark/55">{p.role}</p>
-                  </motion.li>
-                ))}
-                <motion.li custom={preletores.length} variants={riseItem} className="flex flex-col justify-end rounded-3xl border border-dashed border-spiritual-dark/20 p-7">
-                  <h3 className="text-2xl text-spiritual-dark/70">E convidados</h3>
-                  <p className="mt-1 text-sm text-spiritual-dark/55">Novos preletores entram a cada ano.</p>
-                </motion.li>
-              </motion.ul>
+              <div className="mt-16">
+                <SwipeRow
+                  label="Preletores"
+                  items={[...preletores, null]}
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={inViewOnce}
+                  gridClassName="md:grid md:grid-cols-2 md:gap-5 lg:grid-cols-4"
+                  renderItem={(p, i, { className, inner }) => (
+                    <motion.li key={p ? p.name : 'convidados'} custom={i} variants={riseItem} className={className}>
+                      {p ? (
+                        <motion.div {...inner} className="h-full rounded-3xl border border-spiritual-dark/10 bg-white/60 p-7">
+                          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-spiritual-gold/20 font-display text-2xl text-spiritual-gold-deep">
+                            {p.name.split(' ').slice(-1)[0].charAt(0)}
+                          </span>
+                          <h3 className="mt-8 text-2xl">{p.name}</h3>
+                          <p className="mt-1 text-sm text-spiritual-dark/55">{p.role}</p>
+                        </motion.div>
+                      ) : (
+                        <motion.div {...inner} className="flex h-full min-h-[208px] flex-col justify-end rounded-3xl border border-dashed border-spiritual-dark/20 p-7">
+                          <h3 className="text-2xl text-spiritual-dark/70">E convidados</h3>
+                          <p className="mt-1 text-sm text-spiritual-dark/55">Novos preletores entram a cada ano.</p>
+                        </motion.div>
+                      )}
+                    </motion.li>
+                  )}
+                />
+              </div>
             </div>
           </section>
 
@@ -134,15 +124,22 @@ function LandingPage() {
                 <p className="text-sm font-medium text-spiritual-dark/55">Valores em definição</p>
               </div>
 
-              <motion.ul initial="hidden" whileInView="show" viewport={inViewOnce} className="mt-16 grid gap-5 md:grid-cols-3">
-                {planos.map((plano, i) => {
+              <div className="mt-16">
+                <SwipeRow
+                  label="Planos"
+                  items={planos}
+                  startAt={1}
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={inViewOnce}
+                  gridClassName="md:grid md:grid-cols-3 md:gap-5"
+                  renderItem={(plano, i, { className, inner: innerMotion }) => {
                   const dark = plano.highlight
                   return (
-                    <motion.li
-                      key={plano.name}
-                      custom={i}
-                      variants={riseItem}
-                      className={`flex flex-col rounded-3xl p-8 md:p-10 ${dark ? 'bg-spiritual-dark text-spiritual-paper' : 'border border-spiritual-dark/10 bg-white/60'}`}
+                    <motion.li key={plano.name} custom={i} variants={riseItem} className={className}>
+                    <motion.div
+                      {...innerMotion}
+                      className={`flex h-full flex-col rounded-3xl p-8 md:p-10 ${dark ? 'bg-spiritual-dark text-spiritual-paper' : 'border border-spiritual-dark/10 bg-white/60'}`}
                     >
                       <h3 className="text-3xl">{plano.name}</h3>
                       <p className={`mt-1 text-sm ${dark ? 'text-spiritual-paper/55' : 'text-spiritual-dark/55'}`}>Valor em breve</p>
@@ -163,10 +160,12 @@ function LandingPage() {
                       >
                         Entrar na lista
                       </a>
+                    </motion.div>
                     </motion.li>
                   )
-                })}
-              </motion.ul>
+                }}
+                />
+              </div>
 
               <p className="mt-8 max-w-2xl text-spiritual-dark/60">
                 Prefere um curso só? Cada curso também pode ser feito avulso, com 10% de desconto em cada curso a mais.

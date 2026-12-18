@@ -222,3 +222,12 @@ h3 {
   background: rgba(197, 179, 88, 0.35);
   color: var(--color-spiritual-dark);
 }
+
+/* Faixas que se arrastam com o dedo: a barra de rolagem some, os pontos indicam a posição. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
